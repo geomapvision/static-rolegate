@@ -1,0 +1,24 @@
+# EXAMPLE role -> path prefix rules. Default deny.
+#
+# This file is only a starting point: real sites mount their own file via
+# RULES_FILE (default /etc/static-rolegate/rules.yaml).
+#
+# Every request needs required_role (the Zitadel project also refuses login
+# without a role in the project). "common" is open to everyone holding it.
+# A prefix must be "/" or a clean path ending in "/". A prefix ending in "/"
+# covers that directory and the bare directory; "/" alone means only the
+# landing page (/ and /index.html), not the whole site.
+required_role: docs
+
+common:
+  - /
+  - /guide/
+
+roles:
+  docs_admin:
+    - /admin/
+  docs_editor:
+    - /editor/
+  # Client deliverables: only that client's users.
+  docs_client_example:
+    - /clients/example/
